@@ -2,6 +2,8 @@
 
 Bu proje, web güvenliğine giriş seviyesinde **tarayıcı geliştirici araçlarını (`F12`)** ve **SQL Injection** temellerini gerçekçi bir dijital bankacılık web uygulaması (**SiberBank**) üzerinde deneyimlemek amacıyla hazırlanmıştır.
 
+> **Hızlı İndirme (Git Bilmeyenler İçin):** Doğrudan hazır arşiv paketini indirmek için **[SQLlab.zip Paketi İndir](https://github.com/mehmetl33t/SQLlab/releases/latest/download/SQLlab.zip)** bağlantısına tıklayabilir veya sağ üstteki yeşil **`<> Code` → `Download ZIP`** düğmesini kullanabilirsiniz.
+
 ---
 
 ## Bilgisayarınıza Kurulum ve Çalıştırma
