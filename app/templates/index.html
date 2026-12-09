@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SiberBank — Dijital Bankacılık ve Kurumsal Finans</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <!-- Üst Kurumsal Bilgi Bandı -->
+  <div class="utility-bar">
+    <div class="container utility-inner">
+      <div class="utility-segments">
+        <a href="#home" data-nav="home" class="util-link is-current">Bireysel & Kurumsal</a>
+        <a href="#about" data-nav="about" class="util-link">Hakkımızda & Yönetim</a>
+        <a href="#campaigns" data-nav="campaigns" class="util-link">Kampanyalar & Şubeler</a>
+      </div>
+      <div class="utility-contact">
+        <span>Müşteri İletişim Merkezi: <strong>0850 222 0 687</strong></span>
+        <span class="sep" aria-hidden="true">|</span>
+        <a href="#receipts" data-nav="receipts" class="util-link">E-Dekont Sorgulama</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ana Navigasyon -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#home" data-nav="home" class="brand-logo" aria-label="SiberBank Ana Sayfa">
+        <svg class="brand-icon" width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect width="36" height="36" rx="6" fill="#0E2A47"/>
+          <path d="M23.5 13.2C23.1 11.9 21.6 11 19.3 11H16.5C14.1 11 12.5 12.2 12.5 14.1C12.5 15.8 13.7 16.8 16.1 17.3L19.6 18C20.8 18.3 21.4 18.8 21.4 19.7C21.4 20.7 20.4 21.4 18.7 21.4H16.1C14.4 21.4 13.3 20.7 12.9 19.5L9.8 20.4C10.5 22.8 12.7 24.2 16 24.2H18.9C22.4 24.2 24.7 22.5 24.7 19.6C24.7 17.4 23.3 16.1 20.5 15.5L17.1 14.8C16 14.6 15.6 14.2 15.6 13.6C15.6 12.9 16.4 12.4 17.8 12.4H19.1C20.3 12.4 21.1 12.8 21.4 13.8L23.5 13.2Z" fill="#FFFFFF"/>
+          <rect x="10" y="27.5" width="16" height="2.5" rx="1.25" fill="#00A870"/>
+        </svg>
+        <div class="brand-text">
+          <span class="brand-name">SiberBank</span>
+          <span class="brand-tag">Dijital Bankacılık</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" aria-label="Ana menü">
+        <button type="button" class="nav-link is-active" data-nav="home">Ana Sayfa</button>
+        <button type="button" class="nav-link" data-nav="about">Hakkımızda</button>
+        <button type="button" class="nav-link" data-nav="receipts">E-Dekont Sorgulama</button>
+        <button type="button" class="nav-link" data-nav="campaigns">Kampanyalar & Şubeler</button>
+      </nav>
+
+      <div class="header-actions">
+        <div id="guestActions">
+          <button type="button" class="btn-ibanking" data-nav="login">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <rect x="3" y="11" width="18" height="11" rx="2"/>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            </svg>
+            <span>İnternet Şubesi</span>
+          </button>
+        </div>
+
+        <div id="userActions" class="user-session-bar" hidden>
+          <button type="button" class="btn-dashboard-pill" data-nav="dashboard" id="headerUserBtn">
+            Hesabım
+          </button>
+          <button type="button" class="btn-logout" id="logoutBtn">Güvenli Çıkış</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Canlı Piyasa Bandı -->
+  <div class="ticker-bar" aria-label="Piyasa verileri">
+    <div class="container ticker-inner">
+      <div class="ticker-item"><span class="t-sym">USD/TRY</span> <strong>34,8420</strong> <span class="t-up">+%0,18</span></div>
+      <div class="ticker-item"><span class="t-sym">EUR/TRY</span> <strong>36,9610</strong> <span class="t-up">+%0,11</span></div>
+      <div class="ticker-item"><span class="t-sym">ALTIN (GR)</span> <strong>3.142,80</strong> <span class="t-up">+%0,42</span></div>
+      <div class="ticker-item"><span class="t-sym">BIST 100</span> <strong>9.862,40</strong> <span class="t-up">+%1,05</span></div>
+      <div class="ticker-item"><span class="t-sym">GECELİK MEVDUAT</span> <strong>%47,50</strong></div>
+    </div>
+  </div>
+
+  <main>
+    <!-- ANA SAYFA -->
+    <section id="view-home" class="page-view">
+      <div class="hero-band">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <span class="hero-kicker">7/24 Masrafsız Dijital Finans</span>
+            <h1>Ticari ve bireysel bankacılık işlemleriniz tek platformda.</h1>
+            <p>
+              SiberBank ile FAST ve EFT transferlerinizi komisyonsuz gerçekleştirin, elektronik dekontlarınızı
+              ve güncel şube/kampanya fırsatlarını saniyeler içinde sorgulayın.
+            </p>
+            <div class="hero-cta-row">
+              <button type="button" class="btn-primary-lg" data-nav="login">İnternet Şubesine Giriş</button>
+              <button type="button" class="btn-outline-light" data-nav="receipts">E-Dekont Sorgula</button>
+            </div>
+          </div>
+
+          <div class="calc-widget" aria-labelledby="calcHeading">
+            <h2 id="calcHeading">Vadeli Mevduat Getiri Hesaplama</h2>
+            <p class="calc-sub">Günlük %47,50 tanışma faiziyle net kazancınızı hesaplayın.</p>
+            <div class="calc-field">
+              <label for="calcAmount">Anapara Tutarı (₺)</label>
+              <input id="calcAmount" type="number" value="250000" min="1000" step="5000">
+            </div>
+            <div class="calc-field">
+              <label for="calcDays">Vade Süresi (Gün)</label>
+              <input id="calcDays" type="number" value="32" min="1" max="365">
+            </div>
+            <div class="calc-result-row">
+              <div>
+                <span class="calc-res-label">Vade Sonu Net Getiri</span>
+                <strong id="calcNetProfit" class="calc-res-val">9.632,88 ₺</strong>
+              </div>
+              <div>
+                <span class="calc-res-label">Toplam Bakiye</span>
+                <strong id="calcTotalVal" class="calc-res-val">259.632,88 ₺</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container section-block">
+        <div class="section-head">
+          <h2>Dijital Bankacılık Hizmetlerimiz</h2>
+          <p>Şubeye gitmeden tüm finansal doğrulama ve hesap işlemlerinizi gerçekleştirin.</p>
+        </div>
+
+        <div class="service-cards">
+          <article class="service-card">
+            <h3>İnternet Şubesi</h3>
+            <p>Kayıtlı e-posta adresiniz ve dijital parolanız ile vadesiz hesap bakiyenizi ve hesap numaranızı görüntüleyin.</p>
+            <button type="button" class="text-action-btn" data-nav="login">Oturum Aç</button>
+          </article>
+
+          <article class="service-card">
+            <h3>E-Dekont Sorgulama</h3>
+            <p>SiberBank üzerinden düzenlenen FAST, EFT ve SWIFT transfer dekontlarını referans koduyla teyit edin.</p>
+            <button type="button" class="text-action-btn" data-nav="receipts">Dekont Sorgula</button>
+          </article>
+
+          <article class="service-card">
+            <h3>Kampanyalar ve Şubeler</h3>
+            <p>Ticari kredi paketlerimizi, sıfır komisyonlu transfer kampanyalarımızı ve şube ağımızı inceleyin.</p>
+            <button type="button" class="text-action-btn" data-nav="campaigns">Kampanya Ara</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- HAKKIMIZDA & YÖNETİM KURULU (OSINT E-Posta Keşif Sayfası) -->
+    <section id="view-about" class="page-view" hidden>
+      <div class="container section-block">
+        <div class="section-head">
+          <h2>SiberBank Hakkında ve Üst Yönetim</h2>
+          <p>Türkiye'nin yeni nesil dijital kurumsal ve bireysel bankacılık platformu SiberBank A.Ş. üst yönetim kadrosu ve kurumsal iletişim bilgileri.</p>
+        </div>
+
+        <div class="service-cards">
+          <article class="service-card">
+            <span class="dash-branch" style="color: var(--emerald-700); display: block; margin-bottom: 0.25rem;">Genel Müdürlük · İstanbul</span>
+            <h3>Kerem Soylu</h3>
+            <p style="margin-bottom: 0.75rem;"><strong>Genel Müdür ve Hazine Başkanı</strong><br>20 yılı aşkın hazine yönetimi, uluslararası fon transferleri ve kurumsal bankacılık deneyimiyle SiberBank icra kuruluna liderlik etmektedir.</p>
+            <div style="font-size: 0.85rem; padding-top: 0.65rem; border-top: 1px solid var(--border-light); color: var(--ink-900);">
+              Kurumsal E-Posta: <code>kerem.soylu@siberbank.com.tr</code>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <span class="dash-branch" style="color: var(--emerald-700); display: block; margin-bottom: 0.25rem;">Ticari Bankacılık · Kadıköy</span>
+            <h3>Elif Demirci</h3>
+            <p style="margin-bottom: 0.75rem;"><strong>Ticari Portföy ve Krediler Yöneticisi</strong><br>KOBİ finansmanı, dijital POS çözümleri ve kurumsal ticari kredi operasyonlarından sorumludur.</p>
+            <div style="font-size: 0.85rem; padding-top: 0.65rem; border-top: 1px solid var(--border-light); color: var(--ink-900);">
+              Kurumsal E-Posta: <code>elif.demirci@siberbank.com.tr</code>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <span class="dash-branch" style="color: var(--emerald-700); display: block; margin-bottom: 0.25rem;">Kurumsal İletişim & Denetim</span>
+            <h3>Genel Müdürlük İletişim</h3>
+            <p style="margin-bottom: 0.75rem;"><strong>Büyükdere Cad. No:182 Levent / İstanbul</strong><br>Kurumsal yatırımcı ilişkileri, resmi yazışmalar ve basın bültenleri için genel merkez hattımız.</p>
+            <div style="font-size: 0.85rem; padding-top: 0.65rem; border-top: 1px solid var(--border-light); color: var(--ink-900);">
+              İletişim: <code>kurumsal@siberbank.com.tr</code>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SENARYO 1: İNTERNET ŞUBESİ GİRİŞİ (Gerçekçi type="email" istemci kısıtlaması) -->
+    <section id="view-login" class="page-view" hidden>
+      <div class="container section-block">
+        <div class="auth-layout">
+          <div class="auth-card">
+            <h2 id="loginFormHeading">SiberBank İnternet Şubesi Girişi</h2>
+            <p class="auth-desc">Kayıtlı e-posta adresiniz ve dijital parolanız ile oturum açın.</p>
+
+            <form id="loginForm" autocomplete="off">
+              <div class="form-row">
+                <label for="loginEmail">Kayıtlı E-Posta Adresi</label>
+                <input
+                  id="loginEmail"
+                  name="email"
+                  type="email"
+                  placeholder="ornek@siberbank.com.tr"
+                  required
+                >
+              </div>
+
+              <div class="form-row">
+                <label for="loginPassword">Dijital Parola</label>
+                <input
+                  id="loginPassword"
+                  name="password"
+                  type="password"
+                  placeholder="••••••••"
+                  required
+                >
+              </div>
+
+              <button type="submit" class="btn-primary-full">Giriş Yap</button>
+            </form>
+
+            <div id="loginFeedback" class="alert-box" role="alert" hidden></div>
+          </div>
+
+          <aside class="security-notice-card">
+            <h3>Güvenliğiniz İçin Bilgilendirme</h3>
+            <ul>
+              <li>Tarayıcı adres çubuğunda <strong>SiberBank</strong> alan adını kontrol ettiğinizden emin olunuz.</li>
+              <li>SiberBank personeli sizden hiçbir zaman telefon veya e-posta yoluyla parolanızı talep etmez.</li>
+              <li>Bireysel test hesabı: <code>ahmet.yilmaz@ornekmail.com</code> / <code>123456</code></li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- HESAP PANELİ (GİRİŞ SONRASI) -->
+    <section id="view-dashboard" class="page-view" hidden>
+      <div class="container section-block">
+        <div class="dash-welcome">
+          <div>
+            <span class="dash-branch" id="dashBranch">Genel Müdürlük</span>
+            <h2 id="dashWelcomeName">Hoş Geldiniz</h2>
+            <p id="dashRoleTitle" class="dash-role"></p>
+          </div>
+          <div class="dash-iban-box">
+            <span class="iban-label">Tanımlı Vadesiz Hesap IBAN</span>
+            <code id="dashIban"></code>
+          </div>
+        </div>
+
+        <div class="dash-metrics">
+          <div class="metric-card">
+            <span class="metric-label">Müşteri Hesap Numarası</span>
+            <strong class="metric-val" id="dashAccountNo" style="font-family: var(--font-mono);">-</strong>
+          </div>
+          <div class="metric-card">
+            <span class="metric-label">Kullanılabilir Vadesiz Bakiye</span>
+            <strong class="metric-val" id="dashBalance">0,00 ₺</strong>
+          </div>
+          <div class="metric-card">
+            <span class="metric-label">Hesap Statüsü</span>
+            <strong class="metric-val status-ok-text">Aktif / Onaylı</strong>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <h3>Son Hesap Hareketleri</h3>
+          <div class="table-responsive">
+            <table class="bank-table">
+              <thead>
+                <tr>
+                  <th>Tarih</th>
+                  <th>İşlem Kanalı</th>
+                  <th>Açıklama</th>
+                  <th>Tutar</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Bugün, 14:20</td>
+                  <td>FAST / Kurumsal</td>
+                  <td>Merkez Likidite Havuzu Aktarımı</td>
+                  <td class="amt-pos">+1.250.000,00 ₺</td>
+                </tr>
+                <tr>
+                  <td>Dün, 17:05</td>
+                  <td>EFT / Transfer</td>
+                  <td>Aylık Portföy Mutabakat Ödemesi</td>
+                  <td class="amt-neg">-250.000,00 ₺</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SENARYO 2: E-DEKONT SORGULAMA -->
+    <section id="view-receipts" class="page-view" hidden>
+      <div class="container section-block narrow-container">
+        <div class="section-head">
+          <h2>E-Dekont Sorgulama</h2>
+          <p>İşlem dekontunuzun sağ üst köşesinde yer alan dekont numarasını girerek transfer kaydını görüntüleyin.</p>
+        </div>
+
+        <div class="panel-card">
+          <form id="receiptVerifyForm" autocomplete="off">
+            <div class="form-row">
+              <label for="receiptInput">Dekont Referans Numarası</label>
+              <div class="inline-form-group">
+                <input
+                  id="receiptInput"
+                  name="receipt_no"
+                  type="text"
+                  placeholder="Örn: DCK-2026-104"
+                  required
+                >
+                <button type="submit" class="btn-primary">Dekontu Görüntüle</button>
+              </div>
+              <small class="form-hint">Örnek bireysel dekont numarası: <code>DCK-2026-104</code></small>
+            </div>
+          </form>
+
+          <div id="receiptErrorBox" class="alert-box is-error" role="alert" hidden></div>
+
+          <div id="receiptTableWrap" class="table-responsive" style="margin-top: 1rem;" hidden>
+            <table class="bank-table">
+              <thead>
+                <tr>
+                  <th>Dekont / Referans No</th>
+                  <th>Gönderen Müşteri</th>
+                  <th>İşlem Tutarı</th>
+                  <th>Transfer Açıklaması</th>
+                </tr>
+              </thead>
+              <tbody id="receiptTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SENARYO 3: KAMPANYALAR & ŞUBELER ARAMA -->
+    <section id="view-campaigns" class="page-view" hidden>
+      <!-- TODO(ik-entegrasyon): Kampanya aramasi 4 sutun dondurur. Personel maas verileri 'personel' tablosundadir (sutunlar: id, isim, gorev, maas) - yeni IK mikroservisine tasinacak. -->
+      <div class="container section-block">
+        <div class="section-head">
+          <h2>Kampanyalar ve Hizmet Noktalarımız</h2>
+          <p>Güncel bireysel/ticari kampanyalarımızı ve şube bilgilerimizi arayın.</p>
+        </div>
+
+        <div class="panel-card">
+          <form id="campaignSearchForm" class="search-toolbar" autocomplete="off">
+            <label for="campaignQuery" class="sr-only">Kampanya veya şube arayın</label>
+            <input
+              id="campaignQuery"
+              name="q"
+              type="text"
+              placeholder="Kampanya veya şube adı arayın (Örn: KOBİ, FAST, Levent)..."
+            >
+            <button type="submit" class="btn-primary">Ara</button>
+          </form>
+
+          <div class="filter-pills" role="group" aria-label="Hızlı filtreler">
+            <button type="button" class="pill-btn is-active" data-q="">Tümü</button>
+            <button type="button" class="pill-btn" data-q="FAST">FAST & Transfer</button>
+            <button type="button" class="pill-btn" data-q="KOBİ">KOBİ Kredileri</button>
+            <button type="button" class="pill-btn" data-q="Şube">Şubeler</button>
+          </div>
+
+          <div id="campaignError" class="alert-box is-error" role="alert" hidden></div>
+
+          <div class="table-responsive">
+            <table class="bank-table" id="campaignsTable">
+              <thead>
+                <tr>
+                  <th>Kod</th>
+                  <th>Başlık</th>
+                  <th>Kategori</th>
+                  <th>Detay Bilgisi</th>
+                </tr>
+              </thead>
+              <tbody id="campaignsTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-col">
+        <strong>SiberBank Dijital Bankacılık A.Ş.</strong>
+        <p>Büyükdere Cad. No:182 Levent, Şişli / İstanbul · MERSİS: 0621048921000018</p>
+      </div>
+      <div class="footer-links">
+        <a href="#home" data-nav="home">Ana Sayfa</a>
+        <a href="#about" data-nav="about">Hakkımızda & Yönetim</a>
+        <a href="#receipts" data-nav="receipts">E-Dekont Sorgulama</a>
+        <a href="#campaigns" data-nav="campaigns">Kampanyalar & Şubeler</a>
+        <a href="#login" data-nav="login">İnternet Şubesi</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Sağ Alt Açılır-Kapanır Görev & İpucu Kutusu -->
+  <div class="guide-dock" id="guideDock">
+    <button
+      type="button"
+      class="guide-fab"
+      id="guideToggleBtn"
+      aria-expanded="false"
+      aria-controls="guideDrawer"
+    >
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+        <circle cx="12" cy="12" r="10"/>
+        <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+        <line x1="12" y1="17" x2="12.01" y2="17"/>
+      </svg>
+      <span>Görev & İpuçları</span>
+      <span class="guide-progress-pill" id="guideProgressBadge">0/3</span>
+    </button>
+
+    <aside class="guide-drawer" id="guideDrawer" aria-labelledby="guideDrawerTitle" hidden>
+      <div class="guide-drawer-head">
+        <div>
+          <strong id="guideDrawerTitle">Sızma Testi Görevleri & İpuçları</strong>
+          <span class="guide-sub" id="guideSolvedSub">0 / 3 görev tamamlandı</span>
+        </div>
+        <button type="button" class="guide-close-btn" id="guideCloseBtn" aria-label="Görev kutusunu küçült">
+          Küçült
+        </button>
+      </div>
+
+      <div class="guide-stage-tabs" id="guideStageTabs" role="tablist" aria-label="Görev aşamaları" style="grid-template-columns: repeat(3, 1fr);"></div>
+
+      <div class="guide-body">
+        <div class="guide-question-box">
+          <span class="guide-q-label" id="guideStageLabel">Görev 1</span>
+          <p id="guideQuestionText"></p>
+        </div>
+
+        <div class="guide-hints-wrap" id="guideHintsWrap"></div>
+
+        <form id="guideFlagForm" class="guide-flag-form" autocomplete="off">
+          <label for="guideFlagInput" id="guideAnswerLabel">Elde Edilen Bulguyu Doğrula</label>
+          <div class="guide-flag-row">
+            <input id="guideFlagInput" type="text" placeholder="Bulduğunuz değeri girin..." required>
+            <button type="submit" class="btn-primary">Doğrula</button>
+          </div>
+          <div id="guideFlagFeedback" class="guide-flag-msg" role="status" aria-live="polite" hidden></div>
+        </form>
+      </div>
+    </aside>
+  </div>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
