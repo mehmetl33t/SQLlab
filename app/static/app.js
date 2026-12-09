@@ -215,38 +215,38 @@
   const GUIDE_STAGES = [
     {
       id: 1,
-      label: "Görev 1: Hedef Keşfi ve Yönetici Girişi (Login Bypass)",
-      placeholder: "8 haneli Müşteri Hesap Numarasını girin",
+      label: "Görev 1: Genel Müdürün Hesabı",
+      placeholder: "Bulduğunuz hesap numarasını girin",
       question:
-        "SiberBank web sitesini gezerek önce banka Genel Müdürünün kurumsal e-posta adresini bulun. Ardından İnternet Şubesi giriş kutusundaki e-posta format kontrolünü F12 İncele ile kaldırıp, genel müdürün hesabına şifresini bilmeden giriş yapın. Panelde görünen 8 haneli 'Müşteri Hesap Numarası' nedir?",
+        "Banka Genel Müdürünün internet şubesi hesabına yetkisiz erişim sağlayın ve hesabına tanımlı 8 haneli Müşteri Hesap Numarasını bulun.",
       hints: [
-        "1. Adım (E-Posta Bulma): Üst menüdeki 'Hakkımızda' sayfasına bakarak SiberBank Genel Müdürünün kurumsal e-posta adresini öğrenin.",
-        "2. Adım (F12 ile Kısıtı Kaldırma): İnternet Şubesi ekranında e-posta kutusuna sağ tıklayıp 'İncele (F12 -> Elements)' deyin. Tarayıcı tek tırnak (') yazmanıza izin vermesin diye konulan type=\"email\" özniteliğine çift tıklayıp type=\"text\" yapın.",
-        "3. Adım (Şifreyi İptal Etme): E-posta kutusuna genel müdürün e-postasının hemen sonuna tek tırnak ve iki tire ekleyerek yazın (kerem.soylu@siberbank.com.tr' --), parolaya rastgele bir şey (123) girip Giriş Yap deyin.",
+        "Sitedeki sayfaları gezerek önce Genel Müdürün kim olduğunu ve kurumsal e-posta adresini öğrenin.",
+        "İnternet Şubesi giriş ekranındaki e-posta kutusuna sağ tıklayıp 'İncele (F12 -> Elements)' deyin. Tek tırnak yazılmasını engelleyen type=\"email\" kısıtını type=\"text\" olarak değiştirin.",
+        "Genel Müdürün e-posta adresinin hemen sonuna ' -- ekleyip (parolaya rastgele bir değer girerek) parola sorgusunu devre dışı bırakın.",
       ],
     },
     {
       id: 2,
-      label: "Görev 2: Özel Dekontları Sızdırma (Filtre Atlatma)",
-      placeholder: "Gizli SWIFT referans kodunu (SWF-...) girin",
+      label: "Görev 2: Şüpheli Yurt Dışı Transferi",
+      placeholder: "Transfer referans kodunu girin",
       question:
-        "E-Dekont Sorgulama ekranında normalde her müşteri yalnızca referans kodunu bildiği tek dekontu görebilmektedir. Sorgu filtresini atlatarak tüm banka müşterilerinin transferlerini ekrana dökün. Genel Müdürün yurt dışına yaptığı gizli SWIFT transferinin referans kodu nedir?",
+        "Genel Müdürün yurt dışındaki bir hesaba yüksek tutarlı gizli bir para transferi yaptığı iddia ediliyor. Bu işleme ait referans kodunu tespit edin.",
       hints: [
-        "Önce örnek kod olan DCK-2026-104 değerini sorgulayın; arka planda WHERE receipt_no = 'DCK-2026-104' sorgusu çalışır.",
-        "Tek tırnağı kapatıp her zaman doğru olan bir mantıksal koşul eklerseniz tablodaki tüm müşterilerin dekontları aynı anda listelenir.",
-        "Dekont kutusuna ' OR 1=1 -- yazıp Dekontu Görüntüle düğmesine basın.",
+        "Sitede geçmiş para transferi kayıtlarının sorgulandığı ekranı bulun ve örnek referans numarasıyla nasıl çalıştığını deneyin.",
+        "Sorgu normalde yalnızca girilen referans kodunu eşleştiriyor. Mantıksal bir SQL koşulu (OR) ekleyerek tablodaki tüm kayıtların listelenmesini sağlayabilirsiniz.",
+        "Sorgulama kutusuna ' OR 1=1 -- yazarak bankadaki tüm transfer kayıtlarını ekrana dökün.",
       ],
     },
     {
       id: 3,
-      label: "Görev 3: Yönetici Maaş Bordrosunu Çekme (UNION SELECT)",
-      placeholder: "Kerem Soylu'nun maaş tutarını (Örn: 850000) girin",
+      label: "Görev 3: Gizli Maaş Bilgisi",
+      placeholder: "Bulduğunuz maaş tutarını girin",
       question:
-        "Kampanyalar & Şubeler sayfasının HTML kaynak kodunda (F12 -> Elements) yazılımcının unuttuğu nottan personel maaş tablosunun adını ve sütunlarını bulun. Ardından arama kutusunda UNION SELECT kullanarak Genel Müdür Kerem Soylu'nun aylık maaşını ekrana getirin.",
+        "Veritabanında tutulan personel kayıtlarına ulaşarak Genel Müdürün aylık maaş tutarını öğrenin.",
       hints: [
-        "Kampanyalar sayfasındayken sağ tıklayıp 'İncele (F12 -> Elements)' açın ve <section id=\"view-campaigns\"> satırının hemen altındaki yeşil yorum satırını (<!-- TODO ... -->) okuyun.",
-        "Yorum satırında tablo adının 'personel' ve 4 sütununun 'id, isim, gorev, maas' olduğunu göreceksiniz. Kampanya tablosu da 4 sütunlu olduğu için doğrudan UNION SELECT ile birleştirilebilir!",
-        "Arama kutusuna şunu yazıp Ara düğmesine basın: ' UNION SELECT id, isim, gorev, maas FROM personel --",
+        "Sitedeki sayfaların HTML kaynak kodlarını (F12 -> Elements) inceleyin; geliştiricilerin unuttuğu bir yorum satırında personel tablosuna dair bilgi bulacaksınız.",
+        "Kampanyalar & Şubeler arama kutusu 4 sütunlu bir tablo döndürmektedir. Aynı sütun sayısına sahip başka bir tabloyu UNION SELECT ile bu listeye birleştirebilirsiniz.",
+        "Kaynak kodda bulduğunuz tablo ve sütun adlarını kullanarak arama kutusuna ' UNION SELECT id, isim, gorev, maas FROM personel -- yazın.",
       ],
     },
   ];
