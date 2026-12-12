@@ -1,0 +1,50 @@
+name: Docker Verification
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: {}
+
+jobs:
+  docker-e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run Linux launcher script
+        run: ./baslat_mac_linux.sh
+
+      - name: Verify HTTP endpoints
+        run: |
+          health_json="$(curl -fsS http://127.0.0.1:8080/healthz)"
+          echo "Health response: $health_json"
+          echo "$health_json" | grep -q '"healthy"'
+
+          index_html="$(curl -fsS http://127.0.0.1:8080/)"
+          echo "$index_html" | grep -q "SiberBank"
+
+          campaigns_json="$(curl -fsS http://127.0.0.1:8080/api/v1/campaigns)"
+          echo "Campaigns response: $campaigns_json"
+          echo "$campaigns_json" | grep -q '"ok"'
+
+      - name: Wait for Docker HEALTHCHECK healthy status
+        run: |
+          for i in $(seq 1 15); do
+            status="$(docker inspect --format='{{.State.Health.Status}}' siberbank-sqli-lab)"
+            echo "Attempt $i health status: $status"
+            if [ "$status" = "healthy" ]; then
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "Container failed to become healthy"
+          exit 1
+
+      - name: Show logs on failure and tear down
+        if: always()
+        run: |
+          if [ "${{ job.status }}" != "success" ]; then
+            docker compose logs --tail=50 || true
+          fi
+          docker compose down

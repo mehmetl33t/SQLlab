@@ -130,9 +130,11 @@ echo
 if [ "$(uname -s)" = "Darwin" ]; then
   open "$URL" >/dev/null 2>&1 || true
 elif command -v xdg-open >/dev/null 2>&1; then
-  if [ "$(id -u)" -eq 0 ] && [ -n "${SUDO_USER:-}" ]; then
-    sudo -u "$SUDO_USER" xdg-open "$URL" >/dev/null 2>&1 &
-  else
-    xdg-open "$URL" >/dev/null 2>&1 &
+  if [ -n "${DISPLAY:-}" ] || [ -n "${WAYLAND_DISPLAY:-}" ]; then
+    if [ "$(id -u)" -eq 0 ] && [ -n "${SUDO_USER:-}" ]; then
+      sudo -u "$SUDO_USER" xdg-open "$URL" >/dev/null 2>&1 &
+    else
+      xdg-open "$URL" >/dev/null 2>&1 &
+    fi
   fi
 fi
