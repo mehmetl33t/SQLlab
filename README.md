@@ -2,21 +2,21 @@
 
 Web güvenliğine yeni başlayanlar için hazırladığımız bu laboratuvarda, SiberBank adlı kurgusal bir dijital bankacılık sitesi üzerinde temel SQL Injection mantığını ve tarayıcı geliştirici araçlarını (`F12`) uygulamalı olarak deneyeceksiniz.
 
-Git kullanmıyorsanız hazır paketi doğrudan [buradan ZIP olarak indirebilirsiniz](https://github.com/mehmetl33t/SQLlab/archive/refs/heads/main.zip).
+Git kullanmıyorsanız hazır paketi doğrudan [buradan ZIP olarak indirebilirsiniz](https://github.com/mehmetl33t/SQLlab/releases/latest/download/SQLlab.zip).
 
 ## Kurulum ve Çalıştırma
 
-Bilgisayarınızda yalnızca **Docker Desktop** kurulu ve açık olması yeterlidir (ekstra Python, veritabanı veya paket kurulumu gerekmez).
+Bilgisayarınızda Python, veritabanı veya ek bir kurulum gerekmez; yalnızca **Docker** yüklü olması yeterlidir. Başlatıcı, Docker kapalıysa otomatik olarak açar, laboratuvarı başlatır ve tarayıcınızı açar.
 
-1. İndirdiğiniz ZIP arşivini bir klasöre çıkartın ve **Docker Desktop**'ı açın.
+1. İndirdiğiniz ZIP arşivini bir klasöre çıkartın.
 2. **Windows:** `baslat_windows.bat` dosyasına çift tıklayın.
-3. **macOS / Linux:** Klasörde terminal açıp şu komutu çalıştırın:
+3. **Linux / macOS:** Klasörde terminal açıp tek komutla başlatın:
 
 ```bash
 ./baslat_mac_linux.sh
 ```
 
-> İsterseniz doğrudan `docker compose up -d --build` komutunu da kullanabilirsiniz.
+> İzin hatası alırsanız `bash baslat_mac_linux.sh` veya doğrudan `docker compose up -d --build` komutunu kullanabilirsiniz.
 
 Hazır olduğunda tarayıcınız otomatik olarak `http://localhost:8080` adresinde açılır.
 

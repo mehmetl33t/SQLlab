@@ -19,8 +19,21 @@ if %errorlevel% neq 0 (
 
 docker info >nul 2>nul
 if %errorlevel% neq 0 (
-    echo [HATA] Docker Desktop acik degil!
-    echo Lutfen Docker Desktop uygulamasini baslatin ve hazir olmasini bekleyin.
+    if exist "%ProgramFiles%\Docker\Docker\Docker Desktop.exe" (
+        echo [i] Docker Desktop kapali, otomatik baslatiliyor...
+        start "" "%ProgramFiles%\Docker\Docker\Docker Desktop.exe"
+        for /l %%i in (1,1,30) do (
+            timeout /t 2 /nobreak >nul
+            docker info >nul 2>nul && goto docker_ready
+        )
+    )
+)
+
+:docker_ready
+docker info >nul 2>nul
+if %errorlevel% neq 0 (
+    echo [HATA] Docker Desktop acik degil veya hazir olmadi!
+    echo Lutfen Docker Desktop uygulamasini acip hazir olmasini bekleyin.
     echo.
     pause
     exit /b 1
