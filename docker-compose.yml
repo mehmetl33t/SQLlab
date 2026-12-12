@@ -1,61 +1,13 @@
 services:
-  db:
-    image: mysql:8.0
-    container_name: siberbank_mysql
-    restart: unless-stopped
-    environment:
-      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-NovaRoot_2026!Sec}
-      MYSQL_DATABASE: ${MYSQL_DATABASE:-novapay_finlab}
-      MYSQL_USER: ${MYSQL_USER:-novapay_app}
-      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-NovaApp_2026!Pass}
-    command:
-      - --character-set-server=utf8mb4
-      - --collation-server=utf8mb4_turkish_ci
-      - --default-authentication-plugin=mysql_native_password
-    volumes:
-      - siberbank_mysql_data:/var/lib/mysql
-      - ./mysql/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
-    networks:
-      - novapay_internal
-    healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-u", "root", "-p${MYSQL_ROOT_PASSWORD:-NovaRoot_2026!Sec}"]
-      interval: 5s
-      timeout: 5s
-      retries: 15
-      start_period: 15s
-
-  web:
+  siberbank-lab:
     build:
       context: .
       dockerfile: Dockerfile
-    container_name: siberbank_web
-    restart: unless-stopped
-    depends_on:
-      db:
-        condition: service_healthy
-    environment:
-      DB_ENGINE: mysql
-      DB_HOST: db
-      DB_PORT: "3306"
-      DB_NAME: ${MYSQL_DATABASE:-novapay_finlab}
-      DB_USER: ${MYSQL_USER:-novapay_app}
-      DB_PASSWORD: ${MYSQL_PASSWORD:-NovaApp_2026!Pass}
-      FLASK_SECRET_KEY: ${FLASK_SECRET_KEY:-novapay-prod-session-key-2026}
-      SECURE_MODE: ${SECURE_MODE:-false}
-      ADMIN_RESET_KEY: ${ADMIN_RESET_KEY:-NovaReset_2026!}
+    container_name: siberbank-sqli-lab
     ports:
-      - "${LAB_BIND_IP:-0.0.0.0}:${LAB_PORT:-8080}:8080"
-    networks:
-      - novapay_internal
-    healthcheck:
-      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/healthz', timeout=3)"]
-      interval: 10s
-      timeout: 5s
-      retries: 5
-
-networks:
-  novapay_internal:
-    driver: bridge
-
-volumes:
-  siberbank_mysql_data:
+      - "8080:8080"
+    environment:
+      DB_ENGINE: sqlite
+      FLASK_SECRET_KEY: "siberbank-lab-session-key-2026"
+      SECURE_MODE: "false"
+    restart: unless-stopped

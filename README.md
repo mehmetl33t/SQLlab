@@ -2,27 +2,38 @@
 
 Web güvenliğine yeni başlayanlar için hazırladığımız bu laboratuvarda, SiberBank adlı kurgusal bir dijital bankacılık sitesi üzerinde temel SQL Injection mantığını ve tarayıcı geliştirici araçlarını (`F12`) uygulamalı olarak deneyeceksiniz.
 
-Git kullanmıyorsanız hazır paketi doğrudan [SQLlab.zip olarak buradan indirebilirsiniz](https://github.com/mehmetl33t/SQLlab/releases/latest/download/SQLlab.zip).
+Git kullanmıyorsanız hazır paketi doğrudan [buradan ZIP olarak indirebilirsiniz](https://github.com/mehmetl33t/SQLlab/archive/refs/heads/main.zip).
 
 ## Kurulum ve Çalıştırma
 
-Bilgisayarınızda Python 3 kurulu olması yeterlidir. Kurulu değilse [python.org](https://www.python.org/downloads/) adresinden indirirken kurulum ekranındaki **Add Python to PATH** kutucuğunu işaretlemeyi unutmayın.
+Bilgisayarınızda yalnızca **Docker Desktop** kurulu ve açık olması yeterlidir (ekstra Python, veritabanı veya paket kurulumu gerekmez).
 
-Windows kullanıyorsanız arşivi klasöre çıkardıktan sonra içindeki `baslat_windows.bat` dosyasına çift tıklayarak uygulamayı doğrudan başlatabilirsiniz.
-
-Terminal üzerinden çalıştırmak isterseniz proje klasöründe şu iki komutu girin:
+1. İndirdiğiniz ZIP arşivini bir klasöre çıkartın ve **Docker Desktop**'ı açın.
+2. **Windows:** `baslat_windows.bat` dosyasına çift tıklayın.
+3. **macOS / Linux:** Klasörde terminal açıp şu komutu çalıştırın:
 
 ```bash
-pip install -r requirements.txt
-python run.py
+./baslat_mac_linux.sh
 ```
 
-Sunucu ayağa kalktığında terminalde yazan adresi (`http://127.0.0.1:8080` veya `http://127.0.0.1:5055`) tarayıcınızda açın. Docker kullanmak isterseniz `docker compose up -d --build` komutuyla da aynı ortamı başlatabilirsiniz.
+> İsterseniz doğrudan `docker compose up -d --build` komutunu da kullanabilirsiniz.
+
+Hazır olduğunda tarayıcınız otomatik olarak `http://localhost:8080` adresinde açılır.
+
+Laboratuvarı durdurmak için:
+
+```bash
+docker compose down
+```
+
+Çalışmayı tamamen sıfırlamak için:
+
+```bash
+docker compose down && docker compose up -d --build
+```
 
 ## Nasıl İlerleyeceksiniz?
 
 Site açıldığında sağ alt köşedeki **Görev & İpuçları** butonuna tıklayarak 3 aşamalı görev listesine ulaşabilirsiniz. Takıldığınız noktalarda her görevin altındaki ipuçlarını sırayla açabilir, bulduğunuz sonuçları aynı pencereden kontrol edebilirsiniz. SQL ifadelerini F12 konsoluna değil, doğrudan sayfadaki giriş ve arama kutularına yazmanız gerekir.
-
-Çalışmayı baştan almak isterseniz sunucuyu kapatıp klasörde oluşan `siberbank_local.sqlite3` dosyasını silmeniz yeterlidir.
 
 Bu proje yalnızca siber güvenlik eğitimi için hazırlanmıştır; sitedeki tüm kişi ve hesap bilgileri kurgusaldır.

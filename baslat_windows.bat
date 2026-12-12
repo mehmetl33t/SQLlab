@@ -1,32 +1,65 @@
 @echo off
 chcp 65001 >nul
 title SiberBank - SQL Injection Egitim Laboratuvari
+cd /d "%~dp0"
 
 echo ========================================================
 echo   SiberBank - SQL Injection Egitim Laboratuvari
 echo ========================================================
 echo.
 
-where python >nul 2>nul
+where docker >nul 2>nul
+if %errorlevel% neq 0 (
+    echo [HATA] Bilgisayarinizda Docker bulunamadi!
+    echo Lutfen Docker Desktop kurun: https://www.docker.com/products/docker-desktop/
+    echo.
+    pause
+    exit /b 1
+)
+
+docker info >nul 2>nul
+if %errorlevel% neq 0 (
+    echo [HATA] Docker Desktop acik degil!
+    echo Lutfen Docker Desktop uygulamasini baslatin ve hazir olmasini bekleyin.
+    echo.
+    pause
+    exit /b 1
+)
+
+docker compose version >nul 2>nul
 if %errorlevel% equ 0 (
-    set PY_CMD=python
+    set "COMPOSE_CMD=docker compose"
 ) else (
-    where py >nul 2>nul
+    where docker-compose >nul 2>nul
     if %errorlevel% equ 0 (
-        set PY_CMD=py
+        set "COMPOSE_CMD=docker-compose"
     ) else (
-        echo [HATA] Bilgisayarinizda Python bulunamadi!
-        echo Lutfen https://www.python.org/downloads/ adresinden Python 3 kurun
-        echo ^(Kurulum sirasinda "Add Python to PATH" secenegini isaretleyin^).
+        echo [HATA] Docker Compose bulunamadi! Lutfen Docker Desktop'i guncelleyin.
+        echo.
         pause
         exit /b 1
     )
 )
 
-echo [1/2] Gerekli kutuphaneler kontrol ediliyor...
-%PY_CMD% -m pip install -q flask
+echo [1/2] Konteyner olusturuluyor ve baslatiliyor...
+%COMPOSE_CMD% up -d --build
+if %errorlevel% neq 0 (
+    echo.
+    echo [HATA] Konteyner baslatilamadi! 8080 portu baska bir uygulama tarafindan kullaniliyor olabilir.
+    echo.
+    pause
+    exit /b 1
+)
 
-echo [2/2] SiberBank sunucusu baslatiliyor...
+echo [2/2] Uygulamanin hazir olmasi bekleniyor...
+powershell -NoProfile -Command "$ok = $false; for ($i = 0; $i -lt 30; $i++) { try { $r = Invoke-WebRequest -UseBasicParsing -Uri 'http://127.0.0.1:8080/healthz' -TimeoutSec 2; if ($r.StatusCode -eq 200) { $ok = $true; break } } catch {}; Start-Sleep -Seconds 1 }; if (-not $ok) { exit 1 }"
+if %errorlevel% neq 0 (
+    echo [UYARI] Servis 30 saniye icinde yanit vermedi. Tarayici aciliyor, birazdan sayfayi yenileyebilirsiniz.
+)
+
 echo.
-%PY_CMD% run.py
+echo [+] SiberBank hazir: http://localhost:8080
+echo [i] Durdurmak icin: %COMPOSE_CMD% down
+echo.
+start "" "http://localhost:8080"
 pause

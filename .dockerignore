@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.git/
+.pytest_cache/
+*.sqlite3
+*.sqlite3-journal
+*.db
+*.zip
+*.rar
+*.bat
+*.sh
+tests/
+README.md
+.env
